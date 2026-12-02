@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "spotthemes/map",
+	"title": "Interactive map",
+	"category": "widgets",
+	"icon": "location-alt",
+	"description": "Show one of your maps.",
+	"keywords": [ "map", "world", "pins", "locations" ],
+	"textdomain": "spotthemes-interactive-maps",
+	"attributes": {
+		"id": { "type": "number", "default": 0 }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "spotthemes-interactive-maps-block"
+}

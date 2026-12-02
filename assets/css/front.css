@@ -1,0 +1,69 @@
+/* SpotThemes Interactive Maps. Every rule is scoped under .spotthemes-map so themes cannot leak in or out. */
+@font-face{font-family:"SpotThemes Geist";src:url(../fonts/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"SpotThemes Geist Mono";src:url(../fonts/GeistMono-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+.spotthemes-map{--paper:#f7f6f2;--card:#fdfdfc;--well:#0000000d;--line:#00000014;--ink:#222;--soft:#4a4a4a;--ghost:#6f6f6c;--up:#1f8a4c;--down:#c2412d;
+ --sea:#e9e7e1;--grat:#00000012;--land:#fdfdfc;--border:#22222275;--ring:#c9c6bf;--shadow:0 16px 40px -18px rgba(0,0,0,.28);
+ --mono:"SpotThemes Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--sans:"SpotThemes Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+ position:relative;display:block;width:100%;max-width:100%;margin:0 0 1.5em;font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink);-webkit-font-smoothing:antialiased;text-align:start}
+.spotthemes-map.spotthemes-tf{--sans:inherit;--mono:inherit}
+.spotthemes-map *,.spotthemes-map *::before,.spotthemes-map *::after{box-sizing:border-box}
+.spotthemes-map a,.spotthemes-map a:hover,.spotthemes-map a:focus{text-decoration:none!important}
+
+.spotthemes-map .spotthemes-map-box{position:relative;width:100%;background:var(--sea);border-radius:12px;overflow:hidden;contain:layout paint}
+.spotthemes-map .spotthemes-map-stage{position:absolute;inset:0;overflow:hidden;touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.spotthemes-map .spotthemes-map-stage.is-zoomed{touch-action:none;cursor:grab}
+.spotthemes-map .spotthemes-map-stage.is-zoomed:active{cursor:grabbing}
+.spotthemes-map .spotthemes-map-layer{position:absolute;inset:0;transform-origin:0 0}
+.spotthemes-map svg.spotthemes-map-svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;max-width:none}
+.spotthemes-map .spotthemes-grat{fill:none;stroke:var(--grat);stroke-width:calc(.8px / var(--z,1));vector-effect:non-scaling-stroke}
+.spotthemes-map .spotthemes-sph{fill:none;stroke:var(--grat);stroke-width:calc(1px / var(--z,1));vector-effect:non-scaling-stroke}
+.spotthemes-map .spotthemes-land{fill:var(--land);stroke:var(--border);stroke-width:calc(.6px / var(--z,1));stroke-linejoin:round;vector-effect:non-scaling-stroke}
+
+.spotthemes-map .spotthemes-map-pins{position:absolute;inset:0;pointer-events:none}
+.spotthemes-map .spotthemes-map-pin{all:unset;box-sizing:border-box;position:absolute;width:var(--s,14px);height:var(--s,14px);border-radius:50%;background:var(--ring);display:grid;place-items:center;
+ transform:translate(-50%,-50%) scale(calc(1 / var(--z,1)));pointer-events:auto;cursor:default}
+.spotthemes-map button.spotthemes-map-pin{cursor:pointer}
+.spotthemes-map .spotthemes-map-pin::after{content:""!important;display:block!important;position:static!important;width:5px;height:5px;border-radius:50%;background:var(--ink);margin:0;border:0}
+.spotthemes-map .spotthemes-map-pin::before{display:none!important}
+.spotthemes-map .spotthemes-map-pin.is-g{background:color-mix(in oklab,var(--up) 35%,transparent)}
+.spotthemes-map .spotthemes-map-pin.is-g::after{background:var(--up)}
+.spotthemes-map .spotthemes-map-pin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.spotthemes-map .spotthemes-map-pin.is-sel{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--ink)}
+
+.spotthemes-map .spotthemes-map-ctrl{position:absolute;right:12px;top:12px;display:flex;gap:6px;z-index:3}
+.spotthemes-map .spotthemes-map-rb{all:unset;box-sizing:border-box;width:30px;height:30px;border-radius:50%;background:var(--well);display:inline-grid;place-items:center;font-family:var(--mono);font-size:13px;line-height:1;color:var(--soft);cursor:pointer;
+ -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.spotthemes-map .spotthemes-map-rb:hover{color:var(--ink)}
+.spotthemes-map .spotthemes-map-rb:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.spotthemes-map .spotthemes-map-cap{position:absolute;left:12px;bottom:10px;font-family:var(--mono);font-size:10.5px;color:var(--ghost);pointer-events:none;z-index:2}
+
+.spotthemes-map .spotthemes-map-tip{position:absolute;z-index:4;background:var(--card);color:var(--ink);border-radius:12px;box-shadow:var(--shadow),0 0 0 1px var(--line);padding:12px 14px;min-width:170px;max-width:min(280px,calc(100% - 16px));pointer-events:none}
+.spotthemes-map .spotthemes-map-tip[hidden]{display:none}
+.spotthemes-map .spotthemes-map-tip.is-pinned{pointer-events:auto;padding-right:34px}
+.spotthemes-map .spotthemes-map-tip .spotthemes-map-h{font-size:15px;font-weight:500;letter-spacing:-.01em;line-height:1.3;margin:0}
+.spotthemes-map .spotthemes-map-tip .spotthemes-map-m{font-family:var(--mono);font-size:12px;color:var(--ghost);margin-top:2px}
+.spotthemes-map .spotthemes-map-tip .spotthemes-map-m p{margin:0 0 .4em}.spotthemes-map .spotthemes-map-tip .spotthemes-map-m p:last-child{margin:0}
+.spotthemes-map .spotthemes-map-tip .spotthemes-map-m img{max-width:100%;height:auto;border-radius:8px}
+.spotthemes-map .spotthemes-map-go{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--border)}
+.spotthemes-map .spotthemes-map-go:hover{border-color:var(--ink)}
+.spotthemes-map .spotthemes-map-x{all:unset;position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;color:var(--ghost);cursor:pointer}
+.spotthemes-map .spotthemes-map-x:hover{background:var(--well);color:var(--ink)}
+.spotthemes-map .spotthemes-map-x:focus-visible,.spotthemes-map .spotthemes-map-go:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+
+.spotthemes-map.is-failed .spotthemes-map-box{display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--ghost)}
+.spotthemes-map .spotthemes-map-list{margin:12px 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:13px}
+.spotthemes-map .spotthemes-map-list li{padding:8px 0;border-top:1px solid var(--line)}
+.spotthemes-map-note{font-family:ui-monospace,monospace;font-size:12px;opacity:.7}
+
+@media (max-width:640px){
+ .spotthemes-map .spotthemes-map-cap{display:none}
+ .spotthemes-map .spotthemes-map-ctrl{right:8px;top:8px}
+ .spotthemes-map .spotthemes-map-rb{width:24px;height:24px;font-size:11px}
+ .spotthemes-map .spotthemes-map-ctrl{gap:4px}
+ .spotthemes-map .spotthemes-map-tip{min-width:0;padding:8px 10px;border-radius:10px}
+ .spotthemes-map .spotthemes-map-tip.is-pinned{padding-right:30px}
+ .spotthemes-map .spotthemes-map-tip .spotthemes-map-h{font-size:13px}
+ .spotthemes-map .spotthemes-map-tip .spotthemes-map-m{font-size:11px}
+}

@@ -1,0 +1,29 @@
+/* Builder layout (admin only). Preview reuses front.css. */
+.spotthemes-builder{font-size:13px}
+.spotthemes-b-top{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end;padding:4px 0 14px;border-bottom:1px solid #dcdcde;margin-bottom:14px}
+.spotthemes-b-field{display:flex;flex-direction:column;gap:4px;margin:0 0 12px}
+.spotthemes-b-top .spotthemes-b-field{margin:0}
+.spotthemes-b-field>span{font-weight:600}
+.spotthemes-b-field small,.spotthemes-b-small{color:#646970;display:block;margin-top:2px}
+.spotthemes-b-chk{display:flex;align-items:center;gap:6px;padding-bottom:6px}
+.spotthemes-b-main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.spotthemes-b-preview{margin:0}
+.spotthemes-b-preview.is-placing .spotthemes-map-stage{cursor:crosshair}
+.spotthemes-b-preview.is-placing .spotthemes-land{cursor:crosshair}
+.spotthemes-b-hint{margin:8px 0 0;color:#646970}
+.spotthemes-b-side h3{margin:0 0 8px;}
+.spotthemes-b-side * + h3{margin-top:20px}
+.spotthemes-b-side h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.spotthemes-b-side h4{margin:16px 0 6px}
+.spotthemes-b-list{margin:0 0 12px;padding:0;list-style:none;max-height:260px;overflow:auto}
+.spotthemes-b-list li{margin:0}
+.spotthemes-b-row{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid #f0f0f1;padding:7px 4px;cursor:pointer;font:inherit}
+.spotthemes-b-row:hover,.spotthemes-b-row:focus{background:#f6f7f7}
+.spotthemes-b-row .n{color:#8c8f94;font-family:ui-monospace,Menlo,monospace;font-size:11px}
+.spotthemes-b-row .x{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spotthemes-b-results .spotthemes-b-row{font-size:12px}
+.spotthemes-b-inline{display:flex;gap:6px;align-items:center}
+.spotthemes-b-inline input[type=number]{width:96px}
+.spotthemes-b-inline input[type=search]{flex:1}
+.spotthemes-b-actions{display:flex;gap:12px;align-items:center;margin-top:12px}
+@media (max-width:1100px){.spotthemes-b-main{grid-template-columns:1fr}}
